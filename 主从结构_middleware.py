@@ -10,12 +10,12 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, Tool
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
 
-try:  # 老师环境里是 langgraph 里的 ToolRuntime，新版 langchain 也导出了一份
+try:  
     from langgraph.prebuilt import ToolRuntime
 except ImportError:  # pragma: no cover
     from langchain.tools import ToolRuntime
 
-# 老师机器上的 .env 路径；本机没有就退回脚本旁边的 .env，再退回当前目录的 .env
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 for _env_path in ("/teacher_data/wtb/教学文档/大模型教学文档/.env", os.path.join(_HERE, ".env"), ".env"):
     load_dotenv(_env_path)
