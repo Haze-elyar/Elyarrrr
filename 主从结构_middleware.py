@@ -1,20 +1,3 @@
-"""
-作业：用 create_agent + 中间件（middleware）重写老师给的「主从结构」
-
-原版（主从结构.py）是手搭 StateGraph：自己写 master 节点、tools 节点、route 条件边，
-再自己拼 system prompt、自己数轮次塞提醒。
-本版全部交给 create_agent 的中间件来做，图的搭建代码一行都不用写。
-
-对照表：
-    原版 master 节点              -> create_agent 内置的模型节点
-    原版 tools 节点 / route       -> create_agent 内置的工具节点与循环
-    原版 todo_write 工具          -> 内置 TodoListMiddleware（工具名 write_todos）
-    原版 task 工具（调从智能体）  -> 自定义 SubAgentMiddleware（往主智能体注册 task）
-    原版 master() 里手拼任务看板  -> 自定义 TodoBoardMiddleware（wrap_model_call）
-    原版 rounds_since_todo 提醒   -> 自定义 TodoReminderMiddleware（wrap_model_call）
-    原版 DuoState                 -> AgentState + TodoListMiddleware 的 todos
-"""
-
 import json
 import os
 from typing import Callable
