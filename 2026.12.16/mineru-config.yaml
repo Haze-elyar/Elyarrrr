@@ -1,0 +1,7 @@
+model:
+  source: modelscope
+  base_dir: D:\mineru-mcp\models
+  small_backend: onnx
+  vlm:
+    engine: llama-cpp
+  onnx_device: gpu
